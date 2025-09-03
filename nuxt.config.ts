@@ -1,7 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
-  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/google-fonts', '@vueuse/nuxt', '@hebilicious/vue-query-nuxt', '@nuxt/ui'],
+  modules: [
+    '@nuxtjs/google-fonts',
+    '@vueuse/nuxt',
+    '@nuxt/ui',
+    '@nuxt/eslint',
+  ],
 
   googleFonts: {
     base64: true,
@@ -12,5 +17,10 @@ export default defineNuxtConfig({
     },
   },
 
-  compatibilityDate: '2025-03-27',
+  css: ['~/assets/css/main.css'],
+  future: {
+    compatibilityVersion: 4,
+  },
+
+  compatibilityDate: '2025-09-02',
 })
