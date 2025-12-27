@@ -28,8 +28,8 @@ export default defineNuxtConfig({
     nitro: {
       storage: {
         db: {
-          driver: 'fs',
-          base: './.data',
+          driver: 'netlify-blobs',
+          name: 'db',
         },
       },
     },

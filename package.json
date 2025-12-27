@@ -21,6 +21,9 @@
     "lint:fix": "eslint --fix .",
     "prepare": "husky"
   },
+  "prisma": {
+    "seed": "pnpm dlx tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@ai-sdk/openai": "1.2.0",
     "@nuxt/eslint": "1.9.0",
@@ -41,6 +44,7 @@
   "packageManager": "pnpm@10.15.0",
   "devDependencies": {
     "@nuxtjs/mdc": "^0.18.0",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "tsx": "^4.21.0"
   }
 }

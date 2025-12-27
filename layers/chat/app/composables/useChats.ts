@@ -1,15 +1,13 @@
 export default function useChats() {
   const chats = useState<Chat[]>('chats', () => [])
   const { data, execute, status } = useFetch<Chat[]>('/api/chats', {
-    immediate: false,
     default: () => [],
+    immediate: false,
   })
 
   async function fetchChats() {
-    if (status.value === 'idle') return
-
+    if (status.value !== 'idle') return
     await execute()
-
     chats.value = data.value
   }
 
@@ -21,7 +19,7 @@ export default function useChats() {
     await Promise.all(
       recentChats.map(async (chat) => {
         try {
-          const messages = await $fetch<ChatMessage[]>(`/api/chats/${chat.id}/messages`)
+          const messages = await $fetch<Message[]>(`/api/chats/${chat.id}/messages`)
 
           const targetChat = chats.value.find((c) => c.id === chat.id)
           if (targetChat) {
@@ -64,10 +62,10 @@ export default function useChats() {
 
   return {
     chats,
-    fetchChats,
     createChat,
     createChatAndNavigate,
     chatsInProject,
+    fetchChats,
     prefetchChatMessages,
   }
 }

@@ -1,14 +1,13 @@
 <script setup lang="ts">
-showError({
-  statusCode: 500,
-  statusMessage: 'Opps',
-})
+import type { Message, Chat } from '../../shared/types/types'
 
 const props = defineProps<{
-  messages: ChatMessage[]
+  messages: Message[]
   chat: Chat
   typing: boolean
 }>()
+
+const emit = defineEmits(['send-message'])
 
 const { showScrollButton, scrollToBottom, pinToBottom } = useChatScroll()
 
@@ -45,7 +44,7 @@ function closeAssignModal() {
       <template v-else>
         <div class="chat-header">
           <h1 class="title">
-            <TypewriterText :text="chat.title || 'Untitled'" />
+            <TypewriterText :text="chat.title || 'Untitled Chat'" />
           </h1>
           <UButton
             v-if="!isOnProjectPage"
@@ -69,7 +68,7 @@ function closeAssignModal() {
             }"
           >
             <div class="message-content">
-              <MarkdownRenderer :content="message.content" />
+              <MarkdownRenderer :cache-key="message.id" :content="message.content" />
             </div>
           </div>
 
@@ -108,7 +107,7 @@ function closeAssignModal() {
 
 .chat-container {
   max-width: 800px;
-  height: 100%;
+  height: calc(100% - 4rem);
 }
 
 /* ===== Header Styles ===== */

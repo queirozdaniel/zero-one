@@ -1,17 +1,20 @@
 generator client {
     provider = "prisma-client-js"
+    previewFeatures = ["multiSchema"]
 }
 
 datasource db {
     provider = "postgresql"
-    schemas = ["nuxt-app"]
-    url = env("DIRECT_URL")
-    // directUrl = env("DIRECT_URL")
+    schemas = ["nuxt_app"]
+    url = env("DATABASE_URL")
+    directUrl = env("DIRECT_URL")
 }
 
 enum MessageRole {
     user
     assistant
+
+    @@schema("nuxt_app")
 }
 
 model User {
@@ -27,6 +30,8 @@ model User {
 
     @@index([providerId])
     @@index([email])
+
+    @@schema("nuxt_app")
 }
 
 model Project {
@@ -39,6 +44,8 @@ model Project {
   updatedAt DateTime @updatedAt
 
   @@index([userId])
+
+  @@schema("nuxt_app")
 }
 
 model Chat {
@@ -53,6 +60,8 @@ model Chat {
   updatedAt DateTime  @updatedAt
 
   @@index([userId])
+
+  @@schema("nuxt_app")
 }
 
 model Message {
@@ -65,4 +74,6 @@ model Message {
   updatedAt DateTime    @updatedAt
 
   @@index([chatId])
+
+  @@schema("nuxt_app")
 }
